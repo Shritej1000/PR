@@ -22,6 +22,8 @@
 </head>
 
 <body>
+  <!-- Custom Cursor Glow -->
+  <div class="cursor-glow"></div>
 
   <!-- Page Loader -->
   <div class="page-loader" id="pageLoader">
@@ -36,8 +38,8 @@
         <span class="menu-text">MENU</span>
         <span class="menu-icon">=</span>
       </button>
-      <a href="#contact" class="header-cta">
-        <div class="cta-text-block">LET'S WORK TOGETHER</div>
+      <a href="#contact" class="header-cta hover-trigger">
+        <div class="cta-text-block"><span class="hover-reveal-text" data-text="LET'S WORK TOGETHER"><span>LET'S WORK TOGETHER</span></span></div>
         <div class="cta-plus-block">+</div>
       </a>
     </div>
@@ -48,11 +50,11 @@
     <div class="menu-overlay-inner">
       <!-- Left Column: Links -->
       <div class="menu-links-col">
-        <a href="#home" class="menu-link active"><span class="menu-link-square"></span><span class="menu-link-text">Home</span></a>
-        <a href="#process" class="menu-link"><span class="menu-link-square"></span><span class="menu-link-text">Work</span></a>
-        <a href="#pricing" class="menu-link"><span class="menu-link-square"></span><span class="menu-link-text">Pricing</span></a>
-        <a href="#about" class="menu-link"><span class="menu-link-square"></span><span class="menu-link-text">About</span></a>
-        <a href="#contact" class="menu-link"><span class="menu-link-square"></span><span class="menu-link-text">Contact</span></a>
+        <a href="#home" class="menu-link active hover-trigger"><span class="menu-link-square"></span><span class="hover-reveal-text" data-text="Home"><span class="menu-link-text">Home</span></span></a>
+        <a href="#process" class="menu-link hover-trigger"><span class="menu-link-square"></span><span class="hover-reveal-text" data-text="Work"><span class="menu-link-text">Work</span></span></a>
+        <a href="#pricing" class="menu-link hover-trigger"><span class="menu-link-square"></span><span class="hover-reveal-text" data-text="Pricing"><span class="menu-link-text">Pricing</span></span></a>
+        <a href="#about" class="menu-link hover-trigger"><span class="menu-link-square"></span><span class="hover-reveal-text" data-text="About"><span class="menu-link-text">About</span></span></a>
+        <a href="#contact" class="menu-link hover-trigger"><span class="menu-link-square"></span><span class="hover-reveal-text" data-text="Contact"><span class="menu-link-text">Contact</span></span></a>
       </div>
       
       <!-- Middle Column: Contact Info -->
@@ -109,19 +111,13 @@
           Positioning, content strategy, and authority systems for founders who want clients, not just followers.
         </p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn-primary">
-            Book A Strategy Call
+          <a href="#contact" class="btn-primary hover-trigger">
+            <span class="hover-reveal-text" data-text="Book A Strategy Call"><span>Book A Strategy Call</span></span>
             <span class="arrow">→</span>
           </a>
-          <a href="#results" class="btn-secondary">
-            View Client Results
+          <a href="#results" class="btn-secondary hover-trigger">
+            <span class="hover-reveal-text" data-text="View Client Results"><span>View Client Results</span></span>
           </a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-portrait-wrapper">
-          <img src="Screenshot 2026-05-30 223325.png" alt="Priyanshu Radia — Personal Brand Strategist"
-            class="hero-portrait" />
         </div>
       </div>
     </div>
@@ -152,6 +148,36 @@
             d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
         <span>Built personal brands across multiple industries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2.5 — VSL -->
+  <section class="section vsl-section" id="vsl">
+    <div class="container">
+      <div class="vsl-header reveal">
+        <div class="label">Watch The Masterclass</div>
+        <h2 class="headline-lg">Stop Competing. Start Dominating.</h2>
+      </div>
+      
+      <div class="vsl-video-wrapper reveal reveal-delay-1">
+        <iframe 
+          width="100%" 
+          height="100%" 
+          src="https://www.youtube.com/embed/oWOjCBHJ37w?autoplay=1&loop=1&playlist=oWOjCBHJ37w&mute=1&controls=1&rel=0" 
+          title="Masterclass Video" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+        </iframe>
+      </div>
+
+      <div class="vsl-cta reveal reveal-delay-2">
+        <a href="#contact" class="btn-primary hover-trigger">
+          <span class="hover-reveal-text" data-text="Apply To Work With Me"><span>Apply To Work With Me</span></span>
+          <span class="arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -493,8 +519,8 @@
         <p class="body-lg reveal reveal-delay-2">
           Let's build a personal brand that attracts authority, opportunities, and clients.
         </p>
-        <a href="#" class="btn-primary reveal reveal-delay-3">
-          Book A Strategy Call
+        <a href="#" class="btn-primary reveal reveal-delay-3 hover-trigger">
+          <span class="hover-reveal-text" data-text="Book A Strategy Call"><span>Book A Strategy Call</span></span>
           <span class="arrow">→</span>
         </a>
       </div>

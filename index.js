@@ -743,32 +743,12 @@
   // ── Magnetic hover & GSAP effect on CTA buttons ──
   document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach((btn) => {
     
-    // Wrap inner text in spans for animation
-    const textNodes = Array.from(btn.childNodes).filter(node => node.nodeType === 3 && node.textContent.trim() !== '');
-    textNodes.forEach(node => {
-      const span = document.createElement('span');
-      span.textContent = node.textContent;
-      span.style.display = 'inline-block';
-      btn.replaceChild(span, node);
-    });
-
-    const spans = btn.querySelectorAll('span:not(.arrow)');
-
     btn.addEventListener('mouseenter', () => {
       gsap.to(btn, {
         scale: 1.05,
         duration: 0.4,
         ease: 'back.out(1.5)'
       });
-      if(spans.length) {
-        gsap.to(spans, {
-          y: -3,
-          duration: 0.2,
-          yoyo: true,
-          repeat: 1,
-          ease: 'power1.inOut'
-        });
-      }
     });
 
     btn.addEventListener('mousemove', (e) => {
@@ -794,5 +774,24 @@
       });
     });
   });
+
+  // ── Cursor Glow Follower ──
+  const cursorGlow = document.querySelector('.cursor-glow');
+  if (cursorGlow) {
+    let hasMoved = false;
+    
+    // Create high-performance GSAP quickTo setters
+    const xTo = gsap.quickTo(cursorGlow, "left", { duration: 1.2, ease: "power2.out" });
+    const yTo = gsap.quickTo(cursorGlow, "top", { duration: 1.2, ease: "power2.out" });
+    
+    window.addEventListener("mousemove", (e) => {
+      if (!hasMoved) {
+        hasMoved = true;
+        cursorGlow.style.opacity = '1';
+      }
+      xTo(e.clientX);
+      yTo(e.clientY);
+    });
+  }
 
 })();
