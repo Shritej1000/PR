@@ -26,8 +26,8 @@
   /* Typography — Editorial Stack */
   --font-serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
   --font-serif-accent: 'Instrument Serif', 'Cormorant Garamond', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
 
   /* Spacing */
   --section-padding: clamp(80px, 12vh, 160px);
@@ -2107,4 +2107,295 @@ body::after {
   will-change: transform;
   opacity: 0;
   transition: opacity 2s ease;
+}
+
+/* ============================================
+   HOOD TESTIMONIALS SECTION
+   ============================================ */
+.hood-testimonials {
+  position: relative;
+  background-color: #e5e5e5;
+  color: #1a1a1a;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.hood-bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+  z-index: 1;
+}
+
+.hood-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hood-title {
+  font-family: 'Tiny5', 'Press Start 2P', 'Pixelify Sans', 'Silkscreen', monospace;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  text-align: center;
+  color: #1a1a1a;
+  line-height: 1.4;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.hood-carousel-wrapper {
+  width: 100vw;
+  overflow: hidden;
+  padding: 0 var(--container-padding);
+}
+
+.hood-carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding-bottom: 24px;
+}
+
+.hood-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.hood-card {
+  flex: 0 0 420px;
+  scroll-snap-align: center;
+  background-color: #efefef;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 12px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  min-height: 480px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hood-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,0,0,0.3);
+}
+
+.hood-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 32px;
+  filter: grayscale(20%);
+}
+
+.hood-quote {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: auto;
+  font-weight: 400;
+}
+
+.hood-author-info {
+  margin-top: 48px;
+}
+
+.hood-name {
+  font-family: var(--font-mono, monospace);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.hood-role {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 400;
+}
+
+.hood-nav-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.hood-nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.hood-nav-btn:hover {
+  background-color: #333;
+  transform: scale(1.05);
+}
+
+.hood-nav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 768px) {
+  .hood-card {
+    flex: 0 0 85vw;
+    padding: 30px;
+  }
+}
+
+/* ============================================
+   HYDRO FOOTER
+   ============================================ */
+.hydro-footer {
+  background-color: #000;
+  color: #fff;
+  padding: 80px 0 40px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hydro-footer-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hydro-footer-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 80px;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.hydro-footer-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.hydro-footer-nav a {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.hydro-footer-nav a:hover {
+  color: #fff;
+}
+
+.hydro-footer-middle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+.hydro-giant-text {
+  font-family: 'Zen Dots', 'Michroma', 'Audiowide', 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 9.5vw, 10rem);
+  font-weight: 400;
+  color: #FF6B00;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hydro-footer-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 40px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.hydro-footer-copyright {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.hydro-footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.hydro-footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a0a0a0;
+  transition: all 0.3s ease;
+}
+
+.hydro-footer-social a:hover {
+  background-color: #FF6B00;
+  border-color: #FF6B00;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+.hydro-footer-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 768px) {
+  .hydro-footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .hydro-footer-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hydro-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
 }

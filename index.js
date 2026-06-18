@@ -9,7 +9,7 @@
   // ── Theme Initialization & Toggle ──
   const themeToggle = document.getElementById('themeToggle');
   const storedTheme = localStorage.getItem('theme');
-  
+
   if (storedTheme === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
   }
@@ -60,7 +60,7 @@
       .to(loader, {
         opacity: 0,
         duration: 0.6,
-        delay: 3,
+        delay: 1,
         ease: 'power2.inOut',
         onComplete: () => {
           loader.style.display = 'none';
@@ -86,23 +86,23 @@
 
   // Setup GSAP Menu Timeline
   menuTl
-    .to(menuOverlay, { 
-      autoAlpha: 1, 
-      clipPath: 'inset(0 0 0% 0)', 
-      duration: 0.8 
+    .to(menuOverlay, {
+      autoAlpha: 1,
+      clipPath: 'inset(0 0 0% 0)',
+      duration: 0.8
     })
-    .from('.menu-link', 
-      { opacity: 0, x: -20, stagger: 0.05, duration: 0.4, ease: 'power2.out' }, 
+    .from('.menu-link',
+      { opacity: 0, x: -20, stagger: 0.05, duration: 0.4, ease: 'power2.out' },
       '-=0.4'
     )
-    .fromTo('.menu-link-text .char', 
-      { y: 40, opacity: 0, rotateX: -90 }, 
-      { y: 0, opacity: 1, rotateX: 0, stagger: 0.015, duration: 0.8, ease: 'back.out(1.2)' }, 
+    .fromTo('.menu-link-text .char',
+      { y: 40, opacity: 0, rotateX: -90 },
+      { y: 0, opacity: 1, rotateX: 0, stagger: 0.015, duration: 0.8, ease: 'back.out(1.2)' },
       '-=0.5'
     )
-    .fromTo(['.menu-contact-section', '.menu-image-item'], 
-      { y: 30, opacity: 0 }, 
-      { y: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: 'power3.out' }, 
+    .fromTo(['.menu-contact-section', '.menu-image-item'],
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.05, duration: 0.6, ease: 'power3.out' },
       '-=0.6'
     );
 
@@ -128,11 +128,11 @@
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
       if (href === '#') return; // Skip empty hash links
-      
+
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        
+
         let delay = 0;
         if (isMenuOpen) {
           // Close menu first
@@ -206,7 +206,7 @@
     // Portrait Entrance
     const heroPortraitWrapper = document.querySelector('.hero-portrait-wrapper');
     const heroPortrait = document.querySelector('.hero-portrait');
-    
+
     if (heroPortraitWrapper) {
       heroTl.fromTo(heroPortraitWrapper,
         { opacity: 0, y: 40 },
@@ -214,7 +214,7 @@
         0.3
       );
     }
-    
+
     if (heroPortrait) {
       heroTl.fromTo(heroPortrait,
         { scale: 1.05, filter: 'brightness(0.8)' },
@@ -288,7 +288,7 @@
     const scrubTexts = document.querySelectorAll('.text-reveal-scrub');
     scrubTexts.forEach((target) => {
       const split = new SplitType(target, { types: 'words, chars', tagName: 'span' });
-      
+
       gsap.fromTo(split.chars,
         { opacity: 0.15 },
         {
@@ -311,15 +311,15 @@
 
     if (processSection && processSteps.length > 0) {
       // Initial state
-      gsap.set(processImages, { 
-        yPercent: 100, 
-        scale: 1.05, 
+      gsap.set(processImages, {
+        yPercent: 100,
+        scale: 1.05,
         opacity: 0,
         zIndex: 1
       });
-      gsap.set(processImages[0], { 
-        yPercent: 0, 
-        scale: 1, 
+      gsap.set(processImages[0], {
+        yPercent: 0,
+        scale: 1,
         opacity: 1,
         zIndex: 2
       });
@@ -352,14 +352,14 @@
               // Scrolling down
               gsap.set(newImg, { zIndex: 2, yPercent: 100, opacity: 1, scale: 1.05 });
               gsap.to(newImg, { yPercent: 0, scale: 1, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
-              
+
               gsap.set(oldImg, { zIndex: 1 });
               gsap.to(oldImg, { yPercent: -20, opacity: 0, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
             } else {
               // Scrolling up
               gsap.set(newImg, { zIndex: 1, yPercent: -20, opacity: 1, scale: 1 });
               gsap.to(newImg, { yPercent: 0, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
-              
+
               gsap.set(oldImg, { zIndex: 2 });
               gsap.to(oldImg, { yPercent: 100, opacity: 0, scale: 1.05, duration: 0.8, ease: 'power3.out', overwrite: 'auto' });
             }
@@ -438,25 +438,38 @@
       );
     }
 
-    // ── Testimonial Cards — Stagger ──
-    const testCards = document.querySelectorAll('.testimonial-card');
-    if (testCards.length) {
-      gsap.fromTo(testCards,
-        { opacity: 0, y: 60, rotateY: -5 },
+    // ── Hood Testimonials Cards — Stagger ──
+    const hoodCards = document.querySelectorAll('.hood-card');
+    if (hoodCards.length) {
+      gsap.fromTo(hoodCards,
+        { opacity: 0, y: 40 },
         {
           opacity: 1,
           y: 0,
-          rotateY: 0,
-          stagger: 0.15,
-          duration: 1,
+          stagger: 0.1,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: '.testimonials-grid',
-            start: 'top 80%',
+            trigger: '.hood-carousel',
+            start: 'top 85%',
             toggleActions: 'play none none none',
           },
         }
       );
+    }
+
+    // ── Hood Testimonials Carousel Navigation ──
+    const hoodCarousel = document.getElementById('hoodCarousel');
+    const hoodPrev = document.getElementById('hoodPrev');
+    const hoodNext = document.getElementById('hoodNext');
+
+    if (hoodCarousel && hoodPrev && hoodNext) {
+      hoodPrev.addEventListener('click', () => {
+        hoodCarousel.scrollBy({ left: -440, behavior: 'smooth' });
+      });
+      hoodNext.addEventListener('click', () => {
+        hoodCarousel.scrollBy({ left: 440, behavior: 'smooth' });
+      });
     }
 
     // ── Insight Cards — Stagger ──
@@ -634,9 +647,9 @@
       const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
       const corsProxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
       const response = await fetch(corsProxy);
-      
+
       if (!response.ok) throw new Error('RSS fetch failed');
-      
+
       const text = await response.text();
       const parser = new DOMParser();
       const xml = parser.parseFromString(text, 'text/xml');
@@ -648,7 +661,7 @@
       entries.forEach((entry, i) => {
         if (i >= 6) return;
         const videoId = entry.querySelector('videoId')?.textContent ||
-                        entry.querySelector('id')?.textContent?.split(':').pop();
+          entry.querySelector('id')?.textContent?.split(':').pop();
         const title = entry.querySelector('title')?.textContent || '';
 
         if (videoId) {
@@ -704,7 +717,7 @@
   const hoverTextElements = document.querySelectorAll('.nav-link, .footer-nav a');
   hoverTextElements.forEach((el) => {
     const split = new SplitType(el, { types: 'chars' });
-    
+
     el.addEventListener('mouseenter', () => {
       gsap.to(split.chars, {
         y: -4,
@@ -742,7 +755,7 @@
 
   // ── Magnetic hover & GSAP effect on CTA buttons ──
   document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach((btn) => {
-    
+
     btn.addEventListener('mouseenter', () => {
       gsap.to(btn, {
         scale: 1.05,
@@ -779,11 +792,11 @@
   const cursorGlow = document.querySelector('.cursor-glow');
   if (cursorGlow) {
     let hasMoved = false;
-    
+
     // Create high-performance GSAP quickTo setters
     const xTo = gsap.quickTo(cursorGlow, "left", { duration: 1.2, ease: "power2.out" });
     const yTo = gsap.quickTo(cursorGlow, "top", { duration: 1.2, ease: "power2.out" });
-    
+
     window.addEventListener("mousemove", (e) => {
       if (!hasMoved) {
         hasMoved = true;
